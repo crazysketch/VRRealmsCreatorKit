@@ -1,11 +1,13 @@
 # VR Realms Creator Kit
 
-**v0.5.12 (Alpha)** · Unreal Engine **5.8**
+**v0.5.13 (Alpha)** · Unreal Engine **5.8**
 
 Build maps and avatars for [VR Realms](https://vr-realms.com) and publish them to the Steam Workshop.
 
 No Visual Studio, no C++, no game source needed. Just Unreal Engine 5.8 and a Steam account that owns VR Realms.
 
+> **New in 0.5.13:** **Import a Unity world.** The Workshop tab's Map section has an **Import Unity world...** button. Pick a .unitypackage (in Unity: Assets > Export Package, with Include dependencies ticked) or a Unity project folder, pick the scene and give the map a name. The kit makes a new map in `Content/VRRealms/Community/Maps/<Name>` with the world's meshes, materials and pictures, its lights as baked lights, its sky, fog, collision and spawn point. Scripts never come over. Common things are swapped for VR Realms items where they stood: a video player becomes a TV, and mirrors, pickups, portals, spawn points, seats and 3D text get the kit's own. A report lists what was left out, what was swapped and what to check. A map folder that already holds something is never written over. Then look the map over, build its lighting (Build > Build Lighting Only) and press Build Map Pak as for any map. Only bring over a world that is your own work or that you have the right to use. **Seat.** A new item on the Realms page (Movement): put it on top of a chair or bench, with its arrow the way the sitter faces. Players near it get a Sit button and stay seated until they press Jump. Seats work on the VR Realms alpha branch now, and for everyone with the next update.
+>
 > **New in 0.5.12:** **Bigger Steam Frame and Quest copies.** The headset copy of a map may now be 800 MB (it was 500) and the copy of an avatar 60 MB (it was 40). **Reflections.** The Workshop tab has a **Reflections** box above Build Map Pak. **Check** says how many of the map's materials could use High Quality Reflections and how many reflection captures the map has. **Turn on High Quality Reflections** ticks that box on them, so a shiny floor blends between captures instead of jumping from one to the next. It works on the selected actors, or on every mesh 3 m across or bigger when nothing is selected, and only on your own materials. **Swim zone.** A new item on the Realms page (Movement): players swim inside the box. **MetaHuman skin.** Make modular avatar now gives a MetaHuman's skin a softer skin material, and its eyes and teeth more shine. **Avatar files at the wrong size.** A .vrm, .glb or .gltf drawn far too big or far too small in its own file now comes in at a person's size.
 >
 > **New in 0.5.11:** **Cook folder.** The Settings page has a **Cook folder** row: it says where **Build Map Pak** and **Build Avatar Pak** cook your item before the pak is made (empty = `C:\DGCook`, as before). Pick a folder on another drive when C: is short of space; a DGCook folder is made inside the folder you pick (`D:\` becomes `D:\DGCook`), and Build only ever clears its own item folder in there. Keep the path short: Windows stops at 260 letters in a path and the cook makes deep folders. **Play Map** and **Play Avatar** are now as tall as Build, with their words in the middle. **Water Body Custom:** with the next VR Realms update (already on the alpha branch) the game draws one left at its default mesh; before it, the game drew nothing for it. For players on the current version, set its **Water Mesh Override** to a plane mesh, and put the water over a dip: shallow water over a floor looks clear. River and Ocean work as they are.
@@ -219,6 +221,8 @@ This kit uses **[KawaiiPhysics](https://github.com/pafuhana1213/KawaiiPhysics)**
 We only use it; we do not claim ownership of it.
 
 **Import avatar file** reads FBX files with **[ufbx](https://github.com/ufbx/ufbx)** by Samuli Raivio, under the MIT License. Its notice is in `VRRealms/Plugins/VRRealmsCreatorKit/THIRD-PARTY-NOTICES.txt`.
+
+**Import Unity world** unpacks large packages with **[zlib](https://zlib.net)** by Jean-loup Gailly and Mark Adler, under the zlib License. Its notice is in the same file.
 
 The kit itself is © 2026 Sketchy Realms. See [LICENSE.md](LICENSE.md): use it to make VR Realms content, keep what you make, don't redistribute the kit.
 

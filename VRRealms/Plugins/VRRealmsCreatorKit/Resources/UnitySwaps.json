@@ -1,0 +1,47 @@
+{
+  "version": 1,
+  "about": [
+    "Import Unity world: which Unity script or component becomes which VR Realms kit item.",
+    "A row MATCHES a script (\"guid\": the GUID of the script's own file; or \"library\" + \"number\": a script inside a library, by the library's name below and the script's number in it) or one of Unity's own component types (\"unityClass\": Unity's class number, with \"where\": fields that must read so).",
+    "A row says what to DO: \"item\" (place the kit item \"item\", its id on the kit's VR Realms page; \"fit\": \"screen\" = where the thing's screen was, taking everything under it; \"quad\" = sized by the object's own quad; \"point\" = at the object's place), \"text\", \"grab\", \"spawns\", \"part\" (a part of another row's thing), \"say\" (left out, with the row's own words), \"script\" (counted among the scripts that never come over), \"ignore\".",
+    "An \"item\" the kit does not have yet falls back to the row's \"say\": such a row is ready for the day the item exists.",
+    "\"is\" and \"say\" are shown to the creator in the import's report: plain words, no product names."
+  ],
+  "libraries": {
+    "worldSdk": "661092b4961be7145bfbe56e1e62337b"
+  },
+  "rows": [
+    { "id": "spawn-points", "match": { "script": { "library": "worldSdk", "number": -17141911 } }, "is": "the world's settings (spawn points)", "do": "spawns", "field": "spawns" },
+    { "id": "mirror", "match": { "script": { "library": "worldSdk", "number": -160369383 } }, "is": "a mirror", "do": "item", "item": "mirror", "fit": "quad", "itemWidthCm": 200, "itemHeightCm": 200 },
+    { "id": "pickup", "match": { "script": { "library": "worldSdk", "number": 1804438810 } }, "is": "a pickup", "do": "grab" },
+    { "id": "pickup-sync", "match": { "script": { "library": "worldSdk", "number": -1783056023 } }, "is": "a pickup's network sync", "do": "part" },
+    { "id": "seat", "match": { "script": { "library": "worldSdk", "number": 1073094524 } }, "is": "a seat", "do": "item", "item": "seat", "fit": "point", "say": "check that the marker lies on top of the seat, its arrow the way a player faces" },
+    { "id": "video-player-a", "match": { "script": { "library": "worldSdk", "number": -560078975 } }, "is": "a video player", "do": "item", "item": "tv", "fit": "screen", "itemWidthCm": 160, "withBar": "tvset", "barNames": [ "control", "remote" ] },
+    { "id": "video-player-b", "match": { "script": { "library": "worldSdk", "number": -1743794047 } }, "is": "a video player", "do": "item", "item": "tv", "fit": "screen", "itemWidthCm": 160, "withBar": "tvset", "barNames": [ "control", "remote" ] },
+    { "id": "video-screen", "match": { "script": { "library": "worldSdk", "number": -1889044836 } }, "is": "a video screen", "do": "part" },
+    { "id": "video-speaker", "match": { "script": { "library": "worldSdk", "number": 1361866905 } }, "is": "a video speaker", "do": "part" },
+    { "id": "sound-setting", "match": { "script": { "library": "worldSdk", "number": -617992517 } }, "is": "a 3D sound setting", "do": "ignore" },
+    { "id": "portal", "match": { "script": { "library": "worldSdk", "number": 1282488974 } }, "is": "a portal to another world", "do": "say", "say": "it led to a world of the other platform: place a kit portal by hand" },
+    { "id": "pedestal", "match": { "script": { "library": "worldSdk", "number": 1619588052 } }, "is": "an avatar pedestal", "do": "say", "say": "nothing to swap it for" },
+    { "id": "menu-surface", "match": { "script": { "library": "worldSdk", "number": -1533785930 } }, "is": "a menu surface", "do": "ignore" },
+    { "id": "world-script", "match": { "script": { "guid": "45115577ef41a5b4ca741ed302693907" } }, "is": "a world script", "do": "script" },
+
+    { "id": "video-player-known-1", "match": { "script": { "guid": "4cf4a78af9b214148b38d0511f5ae751" } }, "is": "a video player (a known prefab)", "do": "item", "item": "tv", "fit": "screen", "itemWidthCm": 160, "withBar": "tvset", "barNames": [ "control", "remote" ] },
+    { "id": "video-player-known-1-part-a", "match": { "script": { "guid": "50a79e026e55cb040a96beb72e202645" } }, "is": "a video player's part", "do": "part" },
+    { "id": "video-player-known-1-part-b", "match": { "script": { "guid": "6b5b518aed5347bcb5c14a59ff419f14" } }, "is": "a video player's part", "do": "part" },
+    { "id": "video-player-known-1-part-c", "match": { "script": { "guid": "b38e306fe34fd844db92015e96ed647d" } }, "is": "a video player's part", "do": "part" },
+
+    { "id": "pipeline-light-data-hd", "match": { "script": { "guid": "7a68c43fe1f2a47cfa234b5eeaa98012" } }, "is": "a render pipeline's own light data (the import reads it)", "do": "part" },
+    { "id": "pipeline-camera-data-hd", "match": { "script": { "guid": "23c1ce4fb46143f46bc5cb5224c934f6" } }, "is": "a render pipeline's own camera data (the import reads it)", "do": "part" },
+    { "id": "pipeline-probe-data-hd", "match": { "script": { "guid": "d0ef8dc2c2eabfa4e8cb77be57a837c0" } }, "is": "a render pipeline's own reflection probe data", "do": "part" },
+    { "id": "pipeline-static-sky", "match": { "script": { "guid": "441482e8936e35048a1dffac814e3ef8" } }, "is": "a render pipeline's sky for its light bake", "do": "part" },
+    { "id": "pipeline-volume", "match": { "script": { "guid": "172515602e62fb746b5d573b38a5fe58" } }, "is": "a render pipeline's Volume (the import reads its exposure)", "do": "part" },
+    { "id": "pipeline-light-data-universal", "match": { "script": { "guid": "474bcb49853aa07438625e644c072ee6" } }, "is": "a render pipeline's own light data (the import reads it)", "do": "part" },
+    { "id": "pipeline-camera-data-universal", "match": { "script": { "guid": "a79441f348de89743a2939f4d699eac1" } }, "is": "a render pipeline's own camera data", "do": "part" },
+
+    { "id": "unity-video-player", "match": { "unityClass": 328 }, "is": "Unity's own video player", "do": "item", "item": "tv", "fit": "screen", "itemWidthCm": 160, "withBar": "tvset", "barNames": [ "control", "remote" ] },
+    { "id": "looping-sound", "match": { "unityClass": 82, "where": { "Loop": 1, "m_PlayOnAwake": 1 } }, "is": "a sound that plays in a loop", "do": "item", "item": "music", "fit": "point", "say": "give the Music spot its music (the sound file itself is not brought over)" },
+    { "id": "text-3d", "match": { "unityClass": 102 }, "is": "3D text", "do": "text", "field": "m_Text", "sizeField": "m_FontSize", "defaultSize": 13, "scaleField": "m_CharacterSize", "colorField": "m_Color", "metresPerSize": 0.1 },
+    { "id": "text-3d-mesh", "match": { "script": { "guid": "9541d86e2fd84c1d9990edf0852d74ab" } }, "is": "3D text", "do": "text", "field": "m_text", "sizeField": "m_fontSize", "defaultSize": 36, "colorField": "m_fontColor", "metresPerSize": 0.1 }
+  ]
+}
