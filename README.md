@@ -1,11 +1,13 @@
 # VR Realms Creator Kit
 
-**v0.5.15 (Alpha)** · Unreal Engine **5.8**
+**v0.6.0 (Alpha)** · Unreal Engine **5.8**
 
 Build maps and avatars for [VR Realms](https://vr-realms.com) and publish them to the Steam Workshop.
 
 No Visual Studio, no C++, no game source needed. Just Unreal Engine 5.8 and a Steam account that owns VR Realms.
 
+> **New in 0.6.0:** **One VR Realms window.** Everything the kit does now lives in one window with tabs, and it opens by itself with the editor (it is also under Tools → VR Realms). **Home** asks what you want to make. **Worlds** and **Avatars** each take you through five steps (a world: Start, Build, Check, Test, Publish; an avatar: Bring in, Prepare, Extras, Try on, Publish). **Items** has the ready items to drag into a level, **Learn** has the guides, and **Account** shows what is ready for uploads, testing and building. **Starter worlds.** Home has four worlds you can walk around in at once: Hangout, Club, Game arena and Holiday cabin. Pick one and it is yours to change. **Check with fix buttons.** The Check step lists what would stop a world or trip players up, and some lines have a button that fixes them. **Build and play** builds the world and opens it in the real game in one click. **Stop build** (red, at the bottom) stops a build that is running; an upload cannot be stopped. **Change an item without a new upload.** The Publish step can pick an item you already have on the Workshop: send a new version, or press **Save details only** to change its title, description, picture, tags or who can see it in seconds. **The preview picture** can be taken straight from the level view. The log is folded into one line at the bottom, with Show log and Export log. Your worlds, avatars and settings are untouched, and nothing changes for players.
+>
 > **New in 0.5.15:** **Dance lights.** Drag **Dance lights** from the Realms page (Activities) onto the middle of your dance floor, with its arrow toward the DJ. Every player's game hangs a club light show over it: a ring of moving lights that light up the floor and everyone dancing, soft beams in the air and two colour washes on the beat. Change it in the marker's tags: `VRDanceLights.Radius.470` (how far the ring is from the middle, 150 to 1000 cm), `VRDanceLights.Height.520` (how high it hangs, 250 to 1000 cm), `VRDanceLights.Heads.8` (moving lights, 4 to 8), `VRDanceLights.Bpm.125` (the beat, 60 to 170) and `VRDanceLights.Truss.1` (1 shows the metal ring the lights hang from, 0 hides it). The lights move to the fixed tempo you set, not in time with the song. A world has up to 16 real lights; a floor past that shows beams only. Standalone headsets show beams only. Players see the lights once their game has the update that carries them: today that is the alpha version of VR Realms.
 >
 > **New in 0.5.14:** **Activities you can place.** The Realms page has a new Activities group: Pool table, Arcade cabinet, Chess table, Checkers table and Bean bag. Stand one on your floor and the game puts its own activity there for everyone in your map, and it stays when players leave. Pick the arcade's game and the bean bag's style and colour in the marker's tag, as each item's tip says. Activities need the next VR Realms update: today they work on the alpha branch. **Import Unity world** now takes a zip of a Unity project, brings over ProBuilder walls and other meshes kept inside a scene, and puts the kit's Mirror where a world kept its mirrors switched off behind a button. **The Realms page's groups fold** open and shut, and remember which you closed. A marker switched to another kind of device no longer keeps its old tag.
@@ -55,11 +57,11 @@ No Visual Studio, no C++, no game source needed. Just Unreal Engine 5.8 and a St
 1. Install **Unreal Engine 5.8** (Epic Games Launcher)
 2. Unzip the kit somewhere with a short path
 3. Open `VRRealms/VRRealms.uproject`
-4. Go to **Tools → VR Realms Workshop**
-5. In **Settings**, download SteamCMD and do the one-time Steam login
-6. Build → Upload
+4. The **VR Realms** window opens with the editor (it is also under **Tools → VR Realms**)
+5. Open **Account** and see that Uploads, Testing and Building are ready (keep the Steam app open and signed in)
+6. On **Home**, pick a starter world or start an avatar, and follow the five steps to Publish
 
-Full details → [Workshop panel guide](https://vr-realms.com/docs/ugc-tools-panel.html)
+Full details → [The VR Realms window](https://vr-realms.com/docs/ugc-tools-panel.html)
 
 ---
 
@@ -88,8 +90,8 @@ Full details + troubleshooting → [Build an Avatar](https://vr-realms.com/docs/
 ## Maps
 
 1. Make your level and place a **PlayerStart**
-2. Tools → VR Realms Workshop → **Worlds** → pick your level
-3. Build Map Pak → fill in info → Upload
+2. In the **VR Realms** window open **Worlds** and pick your level in step 1 (or start from a starter world on Home)
+3. Follow the steps: **Build Map Pak**, Check, Test, then fill in the info and upload in **Publish**
 
 Interactables (screens, mirrors, weapon pads, game modes and more) wait on the **Realms** page of the **Place Actors** panel: drag one into your level and it arrives set up, then select it for its few settings. They are still `BP_VRItemMarker` actors with tags, so old maps work as before.
 Want game logic? See the [Scripting API](https://vr-realms.com/docs/api.html) for the allowed nodes.
