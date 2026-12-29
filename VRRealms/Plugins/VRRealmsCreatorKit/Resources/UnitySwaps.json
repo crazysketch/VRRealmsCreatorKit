@@ -11,11 +11,11 @@
     "worldSdk": "661092b4961be7145bfbe56e1e62337b"
   },
   "rows": [
-    { "id": "spawn-points", "match": { "script": { "library": "worldSdk", "number": -17141911 } }, "is": "the world's settings (spawn points)", "do": "spawns", "field": "spawns" },
+    { "id": "spawn-points", "match": { "script": { "library": "worldSdk", "number": -17141911 } }, "is": "the world's settings (spawn points)", "do": "spawns", "field": "spawns", "missingNames": [ "vrcworld" ] },
     { "id": "mirror", "match": { "script": { "library": "worldSdk", "number": -160369383 } }, "is": "a mirror", "do": "item", "item": "mirror", "fit": "quad", "itemWidthCm": 200, "itemHeightCm": 200 },
     { "id": "pickup", "match": { "script": { "library": "worldSdk", "number": 1804438810 } }, "is": "a pickup", "do": "grab" },
     { "id": "pickup-sync", "match": { "script": { "library": "worldSdk", "number": -1783056023 } }, "is": "a pickup's network sync", "do": "part" },
-    { "id": "seat", "match": { "script": { "library": "worldSdk", "number": 1073094524 } }, "is": "a seat", "do": "item", "item": "seat", "fit": "point", "say": "check that the marker lies on top of the seat, its arrow the way a player faces" },
+    { "id": "seat", "match": { "script": { "library": "worldSdk", "number": 1073094524 } }, "is": "a seat", "do": "item", "item": "seat", "fit": "point", "placeField": "stationEnterPlayerLocation", "missingNames": [ "chair", "seat", "stool", "bench", "sofa", "couch", "silla", "asiento", "taburete", "banco", "butaca" ], "missingUpCm": 45, "say": "check that the marker lies on top of the seat, its arrow the way a player faces" },
     { "id": "video-player-a", "match": { "script": { "library": "worldSdk", "number": -560078975 } }, "is": "a video player", "do": "item", "item": "tv", "fit": "screen", "itemWidthCm": 160, "withBar": "tvset", "barNames": [ "control", "remote" ] },
     { "id": "video-player-b", "match": { "script": { "library": "worldSdk", "number": -1743794047 } }, "is": "a video player", "do": "item", "item": "tv", "fit": "screen", "itemWidthCm": 160, "withBar": "tvset", "barNames": [ "control", "remote" ] },
     { "id": "video-screen", "match": { "script": { "library": "worldSdk", "number": -1889044836 } }, "is": "a video screen", "do": "part" },
